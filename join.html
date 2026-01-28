@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Project - ProjectPulse</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #2563EB 0%, #F97316 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #1f2937;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #6b7280;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .download-section {
+            margin-top: 30px;
+        }
+
+        .store-badge {
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .store-badge img {
+            height: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .store-badge img:hover {
+            transform: scale(1.05);
+        }
+
+        .loading {
+            color: #2563EB;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(37, 99, 235, 0.3);
+            border-radius: 50%;
+            border-top-color: #2563EB;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🏗️</div>
+        <h1>You've been invited to a project!</h1>
+        <p class="message">
+            Your contractor has invited you to follow your project progress in ProjectPulse.
+            Download the app to see updates, photos, and communicate with your contractor.
+        </p>
+
+        <div class="loading" id="attemptingOpen">
+            <div class="spinner"></div>
+            Attempting to open app...
+        </div>
+
+        <div class="download-section" id="downloadSection" style="display: none;">
+            <p style="color: #6b7280; margin-bottom: 20px;">
+                Don't have the app yet? Download it now:
+            </p>
+            <div class="store-badge">
+                <a href="https://play.google.com/store/apps/details?id=com.projectpulse.app" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
+                </a>
+            </div>
+            <div class="store-badge">
+                <a href="https://apps.apple.com/app/projectpulse/id000000000" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Extract project ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('id') || window.location.pathname.split('/').pop();
+
+        // Attempt to open app with deep link
+        const appScheme = `projectpulse://join/${projectId}`;
+        const universalLink = `https://projectpulsehub.com/join/${projectId}`;
+
+        // Try to open the app
+        window.location.href = appScheme;
+
+        // After 2 seconds, show download options if app didn't open
+        setTimeout(() => {
+            document.getElementById('attemptingOpen').style.display = 'none';
+            document.getElementById('downloadSection').style.display = 'block';
+        }, 2000);
+
+        // Store project ID for after app installation
+        if (projectId) {
+            localStorage.setItem('pendingProjectId', projectId);
+        }
+    </script>
+</body>
+</html>
